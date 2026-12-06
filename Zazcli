@@ -4,11 +4,11 @@
 
 int main() {
 
+    int running = 1;
+    while (running == 1) { 
     char input[100];
-    char help[] = "\nexit - leave program \nhelp - command info \necho - print message in console";
+    char help[] = "exit - leave program \nhelp - command info \necho - print message in console";
     char Exit[] = "0";
-
-    printf("Welcome to Zazcli!\n");
     
     printf("zazcli>");
     
@@ -17,28 +17,13 @@ int main() {
     if (strcmp(input, "help") == 0) {
         printf("%s\n", help);
     }
-    else {
-        printf("\nInvalid command.\n");
-    }
-    while (true) { 
-    char input[100];
-    char help[] = "exit - leave program \nhelp - command info \necho - print message in console";
-    char Exit[] = "0";
-    
-    printf("zazcli>");
-    
-    scanf(" %99s\n", &input);
-
-    if (strcmp(input, "help") == 0) {
-        printf("%s\n", help);
+    else if (strcmp(input, "exit")== 0) {
+    printf("\nExiting Zazcli...\n");
+    running = 0;
     }
     else {
         printf("\nInvalid command.\n");
     }
     }
-    while (strcmp(input, Exit)== 0) {
-            exit(1);
-            printf("%s", exit);
-        }
     return 0;
 }
